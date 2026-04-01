@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Masoterapia Aplicada</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Masoterapia aplicada y evaluación inicial, observación, palpación y medición del dolor para planificar un tratamiento seguro.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Importancia de evaluar, observar y palpar ,decisiones terapéuticas responsables, prevenir riesgos y ajustar el abordaje según el dolor y la respuesta del paciente.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Evaluación integral (evaluación previa, observación postural, palpación y seguimiento del dolor).</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Acciones concretas de la sesión  y su integración para intervenir, adaptar la técnica y cerrar con aprendizajes clave.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Masoterapia aplicada',
+            title: 'Concepto general',
+            instruction: 'Explica qué se entiende por masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('masoterapia') || v.includes('aplicada')) c++;
+                if (v.includes('masaje') || v.includes('paciente') || v.includes('herramienta')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en aplicación práctica del masaje.',
+            explanation: 'La masoterapia aplicada es la utilización del masaje como herramienta terapéutica, basada en una evaluación previa del paciente, con el objetivo de aliviar el dolor y mejorar la función corporal.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación inicial',
+            title: 'Importancia',
+            instruction: 'Explica por qué la evaluación es el primer paso en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('evaluaci')) c++;
+                if (v.includes('permite') || v.includes('fundamental')) c++;
+                if (v.includes('recopilar') || v.includes('paciente') || v.includes('tratamiento')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en conocer al paciente.',
+            explanation: 'La evaluación es fundamental porque permite recopilar información relevante del paciente, identificar el motivo de consulta y planificar un tratamiento adecuado y seguro.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Herramientas de evaluación',
+            title: 'Datos del paciente',
+            instruction: 'Marcá los datos que se recopilan durante la evaluación.',
+            items: [
+                { text: 'Edad', correct: true },
+                { text: 'Motivo de consulta', correct: true },
+                { text: 'Actividad física', correct: true },
+                { text: 'Color favorito', correct: false }
+            ],
+            tutor: 'Pensá en información clínica',
+            explanation: 'Estos datos ayudan a adaptar el tratamiento a las características del paciente.'
+        },
+        {
+            type: 'text',
+            badge: 'Dolor',
+            title: 'Evaluación',
+            instruction: 'Explica por qué es importante evaluar la intensidad del dolor.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('Evaluar') || v.includes('intensidad')) c++;
+                if (v.includes('dolor') || v.includes('estado') || v.includes('eficacia') || v.includes('tratamiento')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en la evolución del tratamiento.',
+            explanation: 'Evaluar la intensidad del dolor permite conocer el estado inicial del paciente y medir la evolución y eficacia del tratamiento a lo largo del tiempo.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Escalas del dolor',
+    title: 'Completar conceptos',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Las escalas del dolor permiten __________ la intensidad del dolor.<br>' +
+        '2. Una correcta evaluación favorece un buen __________ terapéutico.<br>',
+    blanks: ['medir', 'tratamiento'],
+    tutor: 'Pensá en control y eficacia.',
+    explanation: 'Las escalas del dolor son herramientas clave en la toma de decisiones terapéuticas.'
+},
+        {
+            type: 'text',
+            badge: 'Observación',
+            title: 'Rol en la evaluación',
+            instruction: 'Explicá qué se puede identificar mediante la observación del paciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Mediante') || v.includes('observac')) &&
+                    (v.includes('identificar') || v.includes('posturas') || v.includes('gestos') || v.includes('enrojecimientos'))
+                );
+            },
+            tutor: 'Pensá en señales visibles.',
+            explanation: 'Mediante la observación se pueden identificar posturas antálgicas, gestos de dolor, enrojecimientos y otros signos que aportan información sobre el estado del paciente.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Palpación',
+            title: 'Identificación de tejidos',
+            instruction: 'Seleccioná lo que puede detectarse mediante la palpación.',
+            items: [
+                { text: 'Contracturas musculares', correct: true },
+                { text: 'Estado emocional', correct: false },
+                { text: 'Inflamaciones', correct: true },
+                { text: 'Variación de temperatura', correct: true }
+            ],
+            tutor: 'Pensá en lo que perciben las manos.',
+            explanation: 'La palpación permite evaluar el estado de los tejidos de forma directa.'
+        },
+        {
+            type: 'text',
+            badge: 'Sistema osteomioarticular',
+            title: 'Funciones',
+            instruction: 'Explica cuáles son las funciones principales del sistema osteomioarticular..',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('sistema') || v.includes('osteomioarticular') || v.includes('cuerpo')) c++;
+                if (v.includes('protege') || v.includes('internos') || v.includes('movimiento') || v.includes('corporal')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en estructura corporal.',
+            explanation: 'El sistema osteomioarticular sostiene al cuerpo, le da forma, protege órganos internos y permite el movimiento corporal.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conceptos básicos',
+            title: 'Masoterapia aplicada',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El dolor no necesita ser medido', color: 'red' },
+                { text: 'La evaluación es clave antes de aplicar un masaje', color: 'green' },
+                { text: 'La palpación evalúa el estado de los tejidos', color: 'green' }
+            ],
+            tutor: 'Evaluar correctamente mejora la intervención.',
+            explanation: 'La masoterapia aplicada se basa en una evaluación completa del paciente.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis inicial',
+            title: 'Práctica de la masoterapia',
+            instruction: 'Integra los conceptos principales de evaluación, dolor y palpación en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('masoterapia') || v.includes('aplicada')) &&
+                    (v.includes('integra') || v.includes('paciente') || v.includes('tejidos'))
+                );
+            },
+            tutor: 'Pensá en abordaje integral.',
+            explanation: 'La masoterapia aplicada integra la evaluación del paciente, la medición del dolor y la palpación de los tejidos para diseñar un tratamiento eficaz, seguro y adaptado a cada persona.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Masoterapia aplicada',
+            title: 'Análisis terapéutico',
+            instruction: 'Analizá por qué la masoterapia aplicada requiere una evaluación previa antes de iniciar el tratamiento.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('evaluac') || v.includes('previa')) &&
+                    (v.includes('necesaria') || v.includes('permite') || v.includes('reconocer') || v.includes('zonas') || v.includes('necesidades'))
+                );
+            },
+            tutor: 'Pensá en conocer el estado del paciente.',
+            explanation: 'La evaluación previa es necesaria porque permite identificar el estado general del paciente, reconocer zonas sensibles o dolorosas y definir un tratamiento seguro y eficaz acorde a sus necesidades.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación clínica',
+            title: 'Rol del dolor',
+            instruction: 'Analizá por qué el dolor es un indicador clave en la planificación del tratamiento.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('dolor') || v.includes('indicador') || v.includes('clave')) &&
+                    v.includes('orienta') &&
+                    (v.includes('evaluar') || v.includes('tratamiento') || v.includes('tiempo'))
+                );
+            },
+            tutor: 'Pensá en guía terapéutica.',
+            explanation: 'El dolor es un indicador clave porque orienta al profesional sobre la zona afectada, la intensidad del problema y permite evaluar la evolución del tratamiento a lo largo del tiempo.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Consecuencias',
+            title: 'Falta de evaluación',
+            instruction: 'Marca las posibles consecuencias de no realizar una evaluación adecuada.',
+            items: [
+                { text: 'Aplicación incorrecta de maniobras', correct: true },
+                { text: 'Riesgo de molestias o lesiones', correct: true },
+                { text: 'Resultados poco efectivos', correct: true },
+                { text: 'Mejor adaptación del tratamiento', correct: false }
+            ],
+            tutor: 'Pensá en el impacto negativo.',
+            explanation: 'La falta de evaluación compromete la seguridad y la eficacia del tratamiento'
+        },
+        {
+            type: 'text',
+            badge: 'Observación',
+            title: 'Análisis funcional',
+            instruction: 'Analizá la importancia de la observación del paciente antes y durante la sesión.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('observación') || v.includes('permite')) &&
+                    (v.includes('detectar') || v.includes('posturas')) &&
+                    (v.includes('inadecuadas') || v.includes('gestos') || v.includes('tiempo'))
+                );
+            },
+            tutor: 'Pensá en información visible.',
+            explanation: 'La observación permite detectar posturas inadecuadas, gestos de dolor o cambios visibles que aportan información relevante para ajustar el tratamiento en tiempo real.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Análisis conceptual',
+    title: 'Completar ideas',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. La evaluación del dolor permite __________ el tratamiento.<br>' +
+        '2. La observación ayuda a identificar __________ visibles del paciente.<br>',
+    blanks: ['ajustar', 'señales'],
+    tutor: 'Pensá en adaptación terapéutica.',
+    explanation: 'El análisis del dolor y la observación favorecen una intervención más precisa.'
+},
+        {
+            type: 'text',
+            badge: 'Palpación',
+            title: 'Análisis técnico',
+            instruction: 'Analizá por qué la palpación es una herramienta fundamental en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('palpaci') || v.includes('fundamental')) &&
+                    (v.includes('permite') || v.includes('evaluar') || v.includes('detectar') || v.includes('contracturas') || v.includes('visibles'))
+                );
+            },
+            tutor: 'Pensá en percepción manual.',
+            explanation: 'La palpación es fundamental porque permite evaluar el estado de los tejidos, detectar contracturas, zonas de tensión o cambios de temperatura que no siempre son visibles.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación integral',
+            title: 'Componentes',
+            instruction: 'Seleccioná los componentes que integran una evaluación completa en masoterapia aplicada.',
+            items: [
+                { text: 'Observación', correct: true },
+                { text: 'Palpación', correct: true },
+                { text: 'Aplicación directa sin análisis', correct: false },
+                { text: 'Escalas de dolor', correct: true }
+            ],
+            tutor: 'Pensá en el proceso previo al masaje.',
+            explanation: 'La evaluación integral combina distintas herramientas para conocer al paciente.'
+        },
+        {
+            type: 'text',
+            badge: 'Sistema osteomioarticular',
+            title: 'Análisis funcional',
+            instruction: 'Analizá por qué es importante conocer el sistema osteomioarticular en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Conocer') || v.includes('sistema') || v.includes('osteomioarticular')) &&
+                    (v.includes('importante') || v.includes('comprender') || v.includes('movimiento') || v.includes('corporal'))
+                );
+            },
+            tutor: 'Pensá en la base corporal.',
+            explanation: 'Conocer el sistema osteomioarticular es importante para comprender el movimiento, identificar limitaciones y aplicar el masaje de forma segura y adecuada a la estructura corporal.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Juicio crítico',
+            title: 'Masoterapia aplicada',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La evaluación orienta el tratamiento', color: 'green' },
+                { text: 'El dolor guía la planificación terapéutica', color: 'green' },
+                { text: 'La palpación no aporta información relevante', color: 'red' }
+            ],
+            tutor: 'Evaluar bien es tratar mejor.',
+            explanation: 'El análisis crítico refuerza la importancia de la evaluación en la masoterapia aplicada.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis crítica',
+            title: 'Práctica responsable',
+            instruction: 'Fundamenta por qué el análisis crítico es clave en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('anali') || v.includes('permite')) &&
+                    (v.includes('clave') || v.includes('decisiones') || v.includes('profesional'))
+                );
+            },
+            tutor: 'Pensá en práctica profesional.',
+            explanation: 'El análisis crítico es clave porque permite tomar decisiones informadas, adaptar el tratamiento a cada paciente y garantizar una práctica segura, eficaz y profesional.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Escenario clínico',
+            title: 'Consulta inicial',
+            instruction: 'Describí la situación y explica por qué es necesario realizar una evaluación antes de iniciar el masaje.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('evaluaci') ||
+                    (
+                        (v.includes('previa') || v.includes('necesaria') || v.includes('identificar')) &&
+                        (v.includes('consulta') || v.includes('nivel') || v.includes('posibles')) &&
+                        (v.includes('limitaciones') || v.includes('permitiendo') || v.includes('planificar') || v.includes('adecuado'))
+                    )
+                );
+            },
+            tutor: 'Pensá en conocer el estado del paciente.',
+            explanation: 'La evaluación previa es necesaria para identificar el motivo de consulta, el nivel de dolor y posibles limitaciones, permitiendo planificar un tratamiento seguro y adecuado.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Análisis del escenario',
+            title: 'Evaluación previa',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La evaluación orienta el tratamiento', color: 'green' },
+                { text: 'El masaje puede iniciarse sin evaluar', color: 'red' },
+                { text: 'El dolor aporta información relevante', color: 'green' }
+            ],
+            tutor: 'Evaluar primero cuida al paciente.',
+            explanation: 'El escenario destaca la importancia de evaluar antes de intervenir.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario práctico',
+            title: 'Observación del paciente',
+            instruction: 'Analizá la situación y explicá qué información puede obtenerse observando la postura del paciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('observaci') || v.includes('postura')) &&
+                    (v.includes('permite') || v.includes('compensaciones') || v.includes('tensiones'))
+                );
+            },
+            tutor: 'Pensá en señales visibles.',
+            explanation: 'La observación de la postura permite identificar compensaciones, tensiones y posibles zonas de dolor que orientan la intervención terapéutica.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Lectura del caso',
+            title: 'Datos observables',
+            instruction: 'Marcá los datos que pueden identificarse mediante la observación.',
+            items: [
+                { text: 'Posturas antálgicas', correct: true },
+                { text: 'Preferencias personales', correct: false },
+                { text: 'Gestos de dolor', correct: true },
+                { text: 'Asimetrías corporales', correct: true }
+            ],
+            tutor: 'Pensá en lo visible.',
+            explanation: 'La observación aporta información clave para ajustar el tratamiento.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario táctil',
+            title: 'Palpación',
+            instruction: 'Explica por qué la palpación es necesaria en este escenario.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('palpac') || v.includes('necesaria') || v.includes('detectar')) &&
+                    (v.includes('contracturas') || v.includes('sensibilidad') || v.includes('tejidos'))
+                );
+            },
+            tutor: 'Pensá en información manual.',
+            explanation: 'La palpación es necesaria porque permite detectar contracturas, cambios de temperatura y sensibilidad en los tejidos, información que no siempre se observa a simple vista.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación del caso',
+            title: 'Palpación',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La palpación aporta información sobre los tejidos', color: 'green' },
+                { text: 'La palpación no influye en el tratamiento', color: 'red' },
+                { text: 'La palpación ayuda a localizar zonas de tensión', color: 'green' }
+            ],
+            tutor: 'Las manos también evalúan.',
+            explanation: 'El escenario refuerza el valor de la palpación en la evaluación.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario de seguimiento',
+            title: 'Evolución del dolor',
+            instruction: 'Analizá cómo la medición del dolor ayuda a evaluar la evolución del tratamiento.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('medición') || v.includes('dolor')) &&
+                    (v.includes('comparar') || v.includes('inicial') || v.includes('realizando') || v.includes('necesario'))
+                );
+            },
+            tutor: 'Pensá en el antes y el después.',
+            explanation: 'La medición del dolor permite comparar el estado inicial con el progreso del tratamiento, evaluando su eficacia y realizando ajustes cuando es necesario.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Herramientas de control',
+            title: 'Seguimiento terapéutico',
+            instruction: 'Seleccioná herramientas utilizadas para el seguimiento del tratamiento.',
+            items: [
+                { text: 'Escalas de dolor', correct: true },
+                { text: 'Suposiciones sin registro', correct: false },
+                { text: 'Observación continua', correct: true },
+                { text: 'Palpación', correct: true }
+            ],
+            tutor: 'Pensá en control y registro.',
+            explanation: 'El seguimiento permite ajustar el tratamiento de forma responsable.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario integral',
+            title: 'Decisión terapéutica',
+            instruction: 'Explica cómo integrar evaluación, observación y palpación para tomar decisiones terapéuticas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Integrar') || v.includes('evaluac')) &&
+                    (v.includes('observa') || v.includes('palpaci') || v.includes('comprender')) &&
+                    (v.includes('paciente') || v.includes('ajustadas') || v.includes('necesidades'))
+                );
+            },
+            tutor: 'Pensá en la visión completa del paciente..',
+            explanation: 'Integrar evaluación, observación y palpación permite comprender el estado del paciente de forma global y tomar decisiones terapéuticas ajustadas a sus necesidades reales.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Cierre del bloque',
+            title: 'Escenarios de masoterapia',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La evaluación es parte del tratamiento', color: 'green' },
+                { text: 'La palpación guía la intervención', color: 'green' },
+                { text: 'La observación no aporta información', color: 'red' }
+            ],
+            tutor: 'Una buena evaluación guía todo el proceso.',
+            explanation: 'Los escenarios muestran cómo la evaluación integral mejora la práctica de la masoterapia aplicada..'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Preparación terapéutica',
+            title: 'Evaluación inicial',
+            instruction: 'Marca las acciones necesarias antes de iniciar una sesión de masoterapia aplicada.',
+            items: [
+                { text: 'Aplicar maniobras sin análisis previo', correct: false },
+                { text: 'Realizar evaluación del paciente', correct: true },
+                { text: 'Identificar motivo de consulta', correct: true },
+                { text: 'Observar postura y gestos', correct: true }
+            ],
+            tutor: 'Pensá en seguridad y planificación.',
+            explanation: 'La preparación adecuada permite un abordaje seguro y eficaz.'
+        },
+        {
+            type: 'text',
+            badge: 'Práctica clínica',
+            title: 'Uso de escalas',
+            instruction: 'Explica cómo se utilizan las escalas de dolor en la masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('escalas') || v.includes('dolor') || v.includes('medir') || v.includes('intensidad')) &&
+                    (v.includes('tratamiento') || v.includes('permitiendo') || v.includes('evaluar') || v.includes('intervenc'))
+                );
+            },
+            tutor: 'Pensá en medición y evolución.',
+            explanation: 'Las escalas de dolor se utilizan para medir la intensidad del dolor antes y después del tratamiento, permitiendo evaluar la evolución y ajustar la intervención terapéutica.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Aplicación práctica',
+    title: 'Completar conceptos',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. La observación permite detectar __________ corporales.<br>' +
+        '2. La palpación ayuda a identificar __________ musculares.<br>',
+    blanks: ['compensaciones', 'contracturas'],
+    tutor: 'Pensá en señales visibles y táctiles.',
+    explanation: 'La observación y la palpación complementan la evaluación del paciente.'
+},
+        {
+            type: 'traffic',
+            badge: 'Evaluación práctica',
+            title: 'Herramientas terapéuticas',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La evaluación orienta el tratamiento', color: 'green' },
+                { text: 'La palpación no aporta información', color: 'red' },
+                { text: 'La observación ayuda a ajustar la técnica', color: 'green' }
+            ],
+            tutor: 'Evaluar bien mejora la práctica.',
+            explanation: 'Las herramientas evaluativas guían una intervención adecuada.'
+        },
+        {
+            type: 'text',
+            badge: 'Práctica manual',
+            title: 'Palpación terapéutica',
+            instruction: 'Explica por qué la palpación debe realizarse de forma progresiva y consciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('palpac') || v.includes('progresiva')) &&
+                    (v.includes('consciente') || v.includes('respetar') || v.includes('sensibilidad') || v.includes('innecesarias'))
+                );
+            },
+            tutor: 'Pensá en percepción manual.',
+            explanation: 'La palpación debe ser progresiva y consciente para respetar la sensibilidad del paciente, obtener información precisa del tejido y evitar generar molestias innecesarias.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Análisis del paciente',
+            title: 'Componentes de la evaluación',
+            instruction: 'Seleccioná los componentes que integran una evaluación completa en masoterapia aplicada.',
+            items: [
+                { text: 'Observación', correct: true },
+                { text: 'Aplicación directa sin evaluación', correct: false },
+                { text: 'Palpación', correct: true },
+                { text: 'Escalas de dolor', correct: true }
+            ],
+            tutor: 'Pensá en evaluación integral.',
+            explanation: 'Una evaluación completa combina diferentes herramientas de análisis.'
+        },
+        {
+            type: 'text',
+            badge: 'Aplicación terapéutica',
+            title: 'Ajustes durante la sesión',
+            instruction: 'Analizá por qué es importante ajustar la técnica durante la sesión según la respuesta del paciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('importante') || v.includes('ajustar') || v.includes('garantizar')) &&
+                    (v.includes('molestias') || v.includes('adaptarse') || v.includes('resultados') || v.includes('optimizar'))
+                );
+            },
+            tutor: 'Pensá en escucha corporal.',
+            explanation: 'Es importante ajustar la técnica para adaptarse a la respuesta del paciente, garantizar su comodidad, evitar molestias y optimizar los resultados terapéuticos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Práctica consciente',
+            title: 'Intervención terapéutica',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La respuesta del paciente guía la intervención', color: 'green' },
+                { text: 'La escucha corporal mejora la eficacia', color: 'green' },
+                { text: 'La técnica no debe modificarse durante la sesión', color: 'red' }
+            ],
+            tutor: 'El cuerpo del paciente orienta la técnica.',
+            explanation: 'La práctica consciente implica adaptación constante.'
+        },
+        {
+            type: 'text',
+            badge: 'Integración práctica',
+            title: 'Sesión terapéutica',
+            instruction: 'Explica cómo integrar evaluación, observación y palpación en una sesión de masoterapia aplicada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('integrar') || v.includes('herramientas') || v.includes('permite')) &&
+                    (v.includes('estado') || v.includes('paciente') || v.includes('tratamiento')) &&
+                    (v.includes('personalizada'))
+                );
+            },
+            tutor: 'Pensá en el proceso completo.',
+            explanation: 'Integrar estas herramientas permite comprender el estado del paciente, planificar el tratamiento y aplicar el masaje de forma segura, eficaz y personalizada.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Cierre práctico',
+            title: 'Aprendizajes clave',
+            instruction: 'Marcá los aprendizajes fundamentales de la masoterapia aplicada.',
+            items: [
+                { text: 'El dolor no requiere seguimiento', correct: false },
+                { text: 'La evaluación es indispensable', correct: true },
+                { text: 'La palpación guía la técnica', correct: true },
+                { text: 'La observación aporta información', correct: true }
+            ],
+            tutor: 'Pensá en práctica responsable.',
+            explanation: 'La práctica consolida un abordaje terapéutico consciente y seguro.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
