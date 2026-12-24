@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD MASOTERAPIA APLICADA</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -336,7 +356,7 @@
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -363,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Masoterapia Aplicada</div>
+            <div class="module-tag">Módulo: MASOTERAPIA APLICADA</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Masoterapia aplicada y evaluación inicial, observación, palpación y medición del dolor para planificar un tratamiento seguro.</div>
+                    <div class="block-desc">evaluación y ficha clínica, escalas del dolor, clasificación del dolor, observación y palpación, aparato SOMA, patologías articulares y sistema tegumentario.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Importancia de evaluar, observar y palpar ,decisiones terapéuticas responsables, prevenir riesgos y ajustar el abordaje según el dolor y la respuesta del paciente.</div>
+                    <div class="block-desc">promesas irreales, sesgos al medir dolor, confusión entre esguince y luxación, corticoides en tendón de Aquiles, contracturas secundarias y riesgos en piel.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Evaluación integral (evaluación previa, observación postural, palpación y seguimiento del dolor).</div>
+                    <div class="block-desc">dolor cervical referido, posición antálgica, desgarro muscular, adulto mayor con artrosis, neuralgia trigeminal, melanoma, psoriasis, acné y esguince.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Acciones concretas de la sesión  y su integración para intervenir, adaptar la técnica y cerrar con aprendizajes clave.</div>
+                    <div class="block-desc">entrevista clínica, aplicación de escala del dolor, observación y palpación, regla de la palma en quemaduras, chequeo ABCDE, clasificación del dolor y cierre.</div>
                 </div>
             </div>
         </div>
@@ -448,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -494,609 +514,549 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Evaluación inicial",
+                    title: "Recolección de datos y motivo de consulta",
+                    instruction: "Define los datos personales esenciales de la ficha clínica y los dos aspectos que deben identificarse en el motivo de consulta.",
+                    tutor: "Considera por qué importa la edad en los tejidos y cómo la zona dolorosa orienta el análisis anatómico.",
+                    explanation: "Completar la ficha clínica ubica la zona de dolor, mide su intensidad y traza relaciones anatómicas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["ficha", "intens", "relaci", "comple", "clinic", "ubica", "zona", "dolor", "mide", "traza"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Medición clínica",
+                    title: "Escalas del dolor, fiabilidad y validez",
+                    instruction: "Clasifica el propósito de las escalas del dolor y las dos premisas metodológicas que debe cumplir todo instrumento evaluativo.",
+                    tutor: "Analiza el rol del relato del paciente frente a la observación conductual cuando no puede comunicarse.",
+                    explanation: "Las escalas sistematizan el dolor y exigen fiabilidad para evitar errores de medida junto con validez clínica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["escala", "fiabil", "valide", "sistem", "dolor", "exigen", "evitar", "errore", "medida", "junto"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Clasificación del dolor",
+                    title: "Categorías según duración, localización y etiología",
+                    instruction: "Selecciona las tres correspondencias correctas entre tipo de dolor y su definición clínica.",
+                    items: [
+                        { text: "Dolor somático profundo originado en ligamentos, tendones, huesos, vasos sanguíneos y nervios", correct: true },
+                        { text: "Dolor referido percibido en una zona considerablemente alejada de los tejidos que lo provocan", correct: true },
+                        { text: "Dolor neuropático derivado de una lesión del sistema nervioso que puede surgir sin estímulo", correct: true },
+                        { text: "Dolor visceral originado exclusivamente en la epidermis superficial por una cortadura de papel", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa el origen en estructuras profundas, la proyección a distancia y la lesión del sistema nervioso.",
+                    explanation: "Distinguir dolor somático, referido y neuropático permite interpretar correctamente el origen del síntoma."
+                },
+                {
+                    type: 'text',
+                    badge: "Examen físico",
+                    title: "Herramientas de observación y palpación manual",
+                    instruction: "Detalla qué signos permite detectar la observación inicial y qué alteraciones tisulares evalúa la palpación con las manos.",
+                    tutor: "Observa las posturas involuntarias para evitar dolor, los enrojecimientos y los cambios de temperatura o tensión.",
+                    explanation: "Detectar posiciones antálgicas y lesiones cutáneas complementa la palpación de contracturas y temperatura.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["antalg", "lesion", "palpac", "detect", "posici", "cutane", "comple", "contra", "temper", "detall"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Aparato osteomioarticular",
+                    title: "Funciones y patologías musculares frecuentes",
+                    instruction: "Completar la frase<br><br>El sistema osteomioarticular sostiene y permite el __________, pudiendo sufrir una ___________ involuntaria tras un esfuerzo o un ________ muscular acompañado de hemorragia por rotura vascular.",
+                    blanks: ["movimiento", "contractura", "desgarro"],
+                    tutor: "Recuerda la función mecánica del SOMA, la contracción mantenida con abultamiento y la lesión con sangrado.",
+                    explanation: "El SOMA posibilita el movimiento y puede lesionarse con contractura por sobrecarga o desgarro hemorrágico."
+                },
+                {
+                    type: 'text',
+                    badge: "Lesiones articulares y tendinosas",
+                    title: "Tendinopatía, esguince, artrosis y artritis",
+                    instruction: "Caracteriza las diferencias entre tendinitis, esguince ligamentoso, artrosis degenerativa y artritis inflamatoria crónica.",
+                    tutor: "Evalúa qué estructura anatómica se daña en cada caso: tendón, ligamento, cartílago con osteofitos o membrana sinovial.",
+                    explanation: "Diferenciar tendinitis de esguince ligamentoso y desgaste del cartílago en artrosis ordena el SOMA.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tendin", "esguin", "cartil", "difere", "ligame", "desgas", "artros", "ordena", "soma", "caract"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Dolor nervioso",
+                    title: "Causas sintomáticas y manifestaciones de la neuralgia",
+                    instruction: "Identifica las tres categorías etiológicas que pueden desencadenar una neuralgia sintomática en el territorio de un nervio.",
+                    items: [
+                        { text: "Factores locales térmicos como enfriamiento o congelación y mecánicos como compresión o trauma", correct: true },
+                        { text: "Factores tóxicos externos por alcohol, tabaco o metales e internos por ácido úrico o diabetes", correct: true },
+                        { text: "Factores morbosos generales de naturaleza infecciosa como influenza, sífilis o malaria", correct: true },
+                        { text: "Factores exclusivamente estéticos por aplicación de cremas hidratantes neutras en piel sana", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca causas térmicas o mecánicas, intoxicaciones externas o metabólicas y procesos infecciosos.",
+                    explanation: "La neuralgia obedece a causas mecánicas, tóxicas o infecciosas, generando dolor agudo y sensibilidad elevada."
+                },
+                {
+                    type: 'text',
+                    badge: "Sistema tegumentario",
+                    title: "Funciones de la piel y formación de ampollas",
+                    instruction: "Expone las funciones protectoras y metabólicas del sistema tegumentario y cómo se originan y curan las ampollas.",
+                    tutor: "Compara la impermeabilización epidérmica, la síntesis endógena y la reparación sin cicatriz de las flictenas.",
+                    explanation: "Las células queratinizadas impermeabilizan, sintetizan vitamina D y las ampollas curan por desecación.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["querat", "vitami", "deseca", "celula", "imperm", "sintet", "ampoll", "curan", "expone", "funcio"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Quemaduras y cicatrices",
+                    title: "Profundidad de quemaduras y fases de cicatrización",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La quemadura de segundo grado afecta la epidermis y parte de la dermis provocando hinchazón y ampollas", color: "green" },
+                        { text: "La quemadura de primer grado destruye el hueso y deja siempre pérdida total de sensibilidad nerviosa", color: "red" },
+                        { text: "La fase de remodelación de una cicatriz comienza hacia los 30 días con reabsorción de colágeno", color: "green" },
+                        { text: "En el cálculo clínico de superficie corporal quemada se incluyen siempre las quemaduras de primer grado", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las capas comprometidas en cada grado de quemadura, la exclusión del primer grado y las tres fases cicatrizales.",
+                    explanation: "Clasificar quemaduras según dermis o epidermis y conocer la remodelación colagenosa guía el criterio clínico."
+                },
+                {
+                    type: 'text',
+                    badge: "Afecciones dermatológicas",
+                    title: "Melanoma, psoriasis, rosácea, acné y dermatitis",
+                    instruction: "Sintetiza los rasgos distintivos del melanoma, la psoriasis, la rosácea, el acné y la dermatitis atópica.",
+                    tutor: "Aborda el cambio de un lunar, el recambio celular acelerado con escamas, el rubor facial y la inflamación del poro.",
+                    explanation: "Reconocer signos de melanoma, placas de psoriasis o acné por foliculitis evita manipulaciones indebidas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["melano", "psoria", "folicu", "recono", "signos", "placas", "acne", "evita", "manipu", "indebi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Ética en la consulta",
+                    title: "Límites de la evaluación y falsas promesas terapéuticas",
+                    instruction: "Examina por qué es un error prometer curas milagrosas y cómo una mala valoración del dolor distorsiona el tratamiento.",
+                    tutor: "Reflexiona sobre el vínculo entre diagnóstico inicial preciso, confianza del paciente y elección terapéutica.",
+                    explanation: "Evitar promesas milagrosas y realizar una correcta valoración previene una mala decisión terapéutica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["valora", "milagr", "decisi", "evitar", "promes", "realiz", "correc", "previe", "mala", "terape"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Interpretación conductual",
+                    title: "Límites de gestos faciales y signos físicos al medir dolor",
+                    instruction: "Evalúa por qué las expresiones faciales y cambios fisiológicos no miden directamente la intensidad del dolor por sí solos.",
+                    tutor: "Analiza el valor del relato personal cuando hay comunicación y cómo influyen cultura, educación y personalidad.",
+                    explanation: "El relato es fuente principal mientras los gestos son indicios modulados por cultura y percepción.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["relato", "indici", "percep", "fuente", "princi", "mientr", "gestos", "modula", "cultur", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Errores diferenciales",
+                    title: "Confusiones frecuentes entre lesiones del SOMA",
+                    instruction: "Distingue las tres equivocaciones clínicas habituales al diferenciar esguince, luxación, desgarro y contractura.",
+                    items: [
+                        { text: "Confundir el esguince ligamentoso con la luxación donde existe separación y desplazamiento óseo", correct: true },
+                        { text: "Equiparar el esguince de ligamentos con el desgarro hemorrágico propio del tejido muscular", correct: true },
+                        { text: "Ignorar que una contractura post-esfuerzo surge por fatiga que impide la relajación de fibras", correct: true },
+                        { text: "Reconocer que la contractura intrasesión se asocia a metabolitos acumulados por baja irrigación", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca los errores sobre luxación ósea, desgarro muscular y fatiga post-ejercicio.",
+                    explanation: "Separar luxación ósea, desgarro muscular y fatiga contráctil evita diagnósticos erróneos en el SOMA."
+                },
+                {
+                    type: 'text',
+                    badge: "Cuidado farmacológico",
+                    title: "Riesgo de corticoides intratendinosos en el tendón de Aquiles",
+                    instruction: "Cuestiona la indicación de inyectar corticoides directamente dentro del tendón de Aquiles en una tendinopatía.",
+                    tutor: "Considera la advertencia clínica sobre la fragilidad estructural del tendón cuando recibe infiltración intratendinosa.",
+                    explanation: "Infiltrar corticoides dentro del tendón de Aquiles se desaconseja por el grave riesgo de rotura.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["aquile", "cortic", "rotura", "infilt", "dentro", "tendon", "desaco", "grave", "riesgo", "cuesti"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Dolor y postura",
+                    title: "Génesis de contracturas secundarias en posiciones antálgicas",
+                    instruction: "Completar la frase<br><br>Al adoptar una posición _________ involuntaria para evitar molestias, la persona genera contracturas musculares ___________ al dolor ________ articular, muscular o neurálgico.",
+                    blanks: ["antálgica", "secundarias", "primario"],
+                    tutor: "Recuerda cómo la postura defensiva protege el foco inicial pero sobrecarga otros grupos musculares.",
+                    explanation: "La postura antálgica desencadena contracturas secundarias que ocultan o complican el dolor primario."
+                },
+                {
+                    type: 'text',
+                    badge: "Riesgos térmicos",
+                    title: "Confusión entre quemadura solar leve y golpe de calor",
+                    instruction: "Señala por qué subestimar una exposición solar intensa o la confusión térmica compromete la salud y la vida del usuario.",
+                    tutor: "Contempla que los síntomas solares tardan horas y el golpe de calor con confusión exige emergencias inmediatas.",
+                    explanation: "La radiación causa daño celular permanente con riesgo de cáncer, y el golpe de calor es urgencia médica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["perman", "cancer", "urgenc", "radiac", "causa", "dano", "celula", "riesgo", "golpe", "calor"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Fallas en afecciones cutáneas",
+                    title: "Errores graves al manipular o interpretar lesiones de piel",
+                    instruction: "Reconoce las tres conductas incorrectas frente a lesiones cutáneas activas durante la atención masoterapéutica.",
+                    items: [
+                        { text: "Realizar contacto manual directo sobre zonas de piel lesionada con ampollas o excoriaciones", correct: true },
+                        { text: "Minimizar un lunar asimétrico con bordes irregulares que cambió de color y tamaño en semanas", correct: true },
+                        { text: "Presionar pústulas o quistes de acné sobre espalda con crema grasosa comedogénica", correct: true },
+                        { text: "Respetar la exclusión de contacto en áreas inflamadas derivando lunares sospechosos al médico", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica el contacto prohibido en piel dañada, la omisión de signos de melanoma y la manipulación del acné.",
+                    explanation: "Evitar contacto en lesiones, detectar signos de melanoma y no manipular pústulas protege al usuario."
+                },
+                {
+                    type: 'text',
+                    badge: "Diagnóstico articular",
+                    title: "Limitación de buscar una prueba única en artritis reumatoide",
+                    instruction: "Analiza por qué es incorrecto afirmar que existe un examen único concluyente para diagnosticar la artritis reumatoide.",
+                    tutor: "Aborda la necesidad de combinar clínica, laboratorio e imágenes y las complicaciones sistémicas posibles.",
+                    explanation: "El diagnóstico integra hallazgos clínicos, de laboratorio y radiológicos, vigilando infecciones y amiloidosis.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["hallaz", "radiol", "amiloi", "diagno", "integr", "clinic", "labora", "vigila", "infecc", "analiz"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Mitos en dermatología",
+                    title: "Creencias erróneas sobre psoriasis, rosácea y dermatitis",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En la psoriasis el recambio celular epidérmico se acelera de un mes normal a pocos días", color: "green" },
+                        { text: "La psoriasis mejora rápidamente cuando el paciente atraviesa episodios de estrés e infecciones", color: "red" },
+                        { text: "La rosácea ocular puede generar fotosensibilidad, visión borrosa, edema periorbital y orzuelos frecuentes", color: "green" },
+                        { text: "La dermatitis atópica infantil afecta exclusivamente a adultos mayores de 70 años en los párpados", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los factores agravantes de la psoriasis, los subtipos de rosácea y las edades de la dermatitis.",
+                    explanation: "Recordar el recambio acelerado en psoriasis, los síntomas oculares de rosácea y evitar el estrés previene brotes."
+                },
+                {
+                    type: 'text',
+                    badge: "Visión anatómica localista",
+                    title: "Error de tratar solo el punto doloroso sin relaciones anatómicas",
+                    instruction: "Juzga las consecuencias de abordar únicamente el área donde el paciente señala el dolor sin investigar su origen.",
+                    tutor: "Reflexiona sobre ejemplos como el dolor cervical C5-C7 en brazo o el dolor lumbar irradiado a piernas.",
+                    explanation: "Ignorar el dolor irradiado o referido y omitir relaciones anatómicas reduce la efectividad del tratamiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["irradi", "referi", "anatom", "ignora", "dolor", "omitir", "relaci", "reduce", "efecti", "tratam"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Consulta cervical",
+                    title: "Dolor en hombro y región escapular de origen C5-C7",
+                    instruction: "Resuelve cómo interpretar y abordar el caso de un oficinista que consulta por dolor en hombro, brazo y pectoral sin trauma local.",
+                    tutor: "Orienta el análisis hacia los segmentos vertebrales C5-C6-C7 y la búsqueda de relaciones anatómicas.",
+                    explanation: "Sospechar dolor referido desde vértebras cervicales y trazar relaciones anatómicas mejora el plan clínico.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["referi", "cervic", "relaci", "sospec", "dolor", "verteb", "trazar", "anatom", "mejora", "plan"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Urgencia en gabinete",
+                    title: "Paciente con confusión repentina tras exposición al calor",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La confusión repentina o pérdida de conocimiento tras calor intenso configura un golpe de calor urgente", color: "green" },
+                        { text: "Ante pérdida de conocimiento por calor debe aplicarse masaje profundo durante una hora antes de llamar", color: "red" },
+                        { text: "Si una persona presenta signos de golpe de calor se debe llamar de inmediato a emergencias médicas", color: "green" },
+                        { text: "La quemadura solar con fiebre y escalofríos es inocua y nunca deja daño celular permanente", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma la conducta de emergencia frente al golpe de calor y los signos de alarma solar.",
+                    explanation: "Ante confusión por golpe de calor se llama de inmediato a emergencias sin demorar la atención."
+                },
+                {
+                    type: 'text',
+                    badge: "Lesión en gimnasio",
+                    title: "Deportista con dolor agudo e impotencia tras carga excesiva",
+                    instruction: "Precisa cómo diferenciar si un alumno de spinning o pesas sufrió una contractura por esfuerzo o un desgarro muscular.",
+                    tutor: "Abarca la presencia de rotura vascular e incapacidad de contraer el músculo frente al abultamiento por fatiga.",
+                    explanation: "El desgarro cursa con hemorragia que impide la contracción, mientras la contractura acumula metabolitos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["hemorr", "contra", "metabo", "desgar", "cursa", "impide", "mientr", "acumul", "precis", "difere"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Caso dermatológico sospechoso",
+                    title: "Hallazgo de lunar alterado durante inspección de espalda",
+                    instruction: "Puntualiza los tres signos de alarma de la regla del melanoma que obligan a evitar manipulaciones y sugerir control médico.",
+                    items: [
+                        { text: "Asimetría donde el contorno de una mitad del lunar difiere claramente de la otra mitad", correct: true },
+                        { text: "Bordes desiguales, borrosos o irregulares acompañados de color disparejo con tonos cafés o negros", correct: true },
+                        { text: "Evolución o cambio reciente de tamaño, forma o textura observado en semanas o meses", correct: true },
+                        { text: "Presencia de piel seca leve en talones sin cambios ni manchas pigmentadas en el tronco", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa asimetría, bordes/color irregulares y evolución reciente del lunar.",
+                    explanation: "Identificar asimetría, bordes irregulares y evolución en lunares permite derivar oportunamente el melanoma."
+                },
+                {
+                    type: 'text',
+                    badge: "Adulto mayor en camilla",
+                    title: "Paciente con rigidez matinal y nódulos en manos por artrosis",
+                    instruction: "Dictamina qué modificaciones estructurales explican la dificultad del usuario para cerrar la mano o subir escaleras.",
+                    tutor: "Contempla el desgaste del tejido que recubre los extremos óseos y la reacción ósea lateral deformante.",
+                    explanation: "Al perderse el cartílago amortiguador, el hueso forma osteofitos laterales que deforman y limitan la mano.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["cartil", "osteof", "amorti", "perder", "hueso", "forma", "latera", "deform", "limita", "mano"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Usuario con dermatitis o psoriasis",
+                    title: "Conducta masoterapéutica ante placas crónicas en piel",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Si el usuario presenta placas descamativas o lesiones abiertas en una zona, se evita el contacto allí", color: "green" },
+                        { text: "Frotar vigorosamente las escamas plateadas de psoriasis con cepillo duro elimina la enfermedad inmune", color: "red" },
+                        { text: "La dermatitis atópica del adulto suele mostrar placas de liquen simple crónico en nuca y muñecas", color: "green" },
+                        { text: "El estrés emocional y la piel reseca reducen los brotes inflamatorios de psoriasis y eccema", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las zonas habituales de dermatitis adulta y la restricción de contacto sobre lesiones activas.",
+                    explanation: "Respetar las placas en nuca o muñecas, evitar contacto en lesiones y cuidar la piel reseca protege al paciente."
+                },
+                {
+                    type: 'text',
+                    badge: "Dolor facial intenso",
+                    title: "Usuario con episodios punzantes compatibles con neuralgia trigeminal",
+                    instruction: "Prioriza qué síntomas característicos confirman irritación nerviosa y qué precaución táctil exige la zona afectada.",
+                    tutor: "Evalúa cómo cualquier presión sobre la ruta del quinto par craneal puede desencadenar dolor ardiente.",
+                    explanation: "En la neuralgia del trigémino, el aumento de sensibilidad provoca dolor punzante ante mínima presión.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["trigem", "sensib", "punzan", "neural", "aument", "provoc", "dolor", "ante", "minima", "presio"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Postura defensiva en camilla",
+                    title: "Usuario con lumbalgia que llega inclinado hacia un lado",
+                    instruction: "Determina los tres hallazgos que el masoterapeuta debe registrar al observar y palpar a este paciente.",
+                    items: [
+                        { text: "Presencia de posición antálgica involuntaria adoptada para evitar el dolor lumbar primario", correct: true },
+                        { text: "Aparición de contracturas musculares secundarias generadas por la postura defensiva sostenida", correct: true },
+                        { text: "Zonas de tensión muscular, inflamación o variación de temperatura detectadas por palpación", correct: true },
+                        { text: "Presencia de gangrena incoercible en el cuero cabelludo sin relación con la espalda", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la postura antálgica, las contracturas secundarias y los hallazgos palpatorios de tensión/temperatura.",
+                    explanation: "Observar la postura antálgica, detectar contracturas secundarias y usar la palpación guía la sesión."
+                },
+                {
+                    type: 'text',
+                    badge: "Consulta de estética y acné",
+                    title: "Adolescente con pústulas y quistes en espalda alta",
+                    instruction: "Establece qué factores desencadenantes indagar en la anamnesis y qué precauciones tomar con los productos usados.",
+                    tutor: "Explica el rol hormonal, los productos para cabello graso, la dieta hipercalórica y fármacos asociados.",
+                    explanation: "Indagar exceso de sebo, uso de cosméticos grasos o esteroides evita agravar la foliculitis del acné.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sebo", "cosmet", "estero", "indaga", "exceso", "grasos", "evita", "agrava", "folicu", "acne"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Lesión ligamentosa reciente",
+                    title: "Deportista que sufrió torcedura de tobillo con hematoma",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El esguince se acompaña de hematoma, inflamación y dolor que impide mover la articulación afectada", color: "green" },
+                        { text: "La causa del esguince es siempre una infección viral de la piel sin relación con caídas ni torsiones", color: "red" },
+                        { text: "Es fundamental diferenciar el esguince de una luxación donde se pierde la posición articular ósea", color: "green" },
+                        { text: "El dolor de un esguince se clasifica como dolor cutáneo superficial exclusivo de la epidermis", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera el mecanismo violento o mecánico del esguince, su clasificación somática profunda y signos locales.",
+                    explanation: "Reconocer el hematoma del esguince, su origen mecánico y descartar luxación asegura un manejo prudente."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Protocolo de recepción",
+                    title: "Pasos de recolección de datos en la ficha inicial",
+                    instruction: "Coordina los tres bloques de información obligatorios al completar la ficha clínica en la primera entrevista.",
+                    items: [
+                        { text: "Datos filiatorios completos incluyendo edad por consistencia tisular y ocupación física", correct: true },
+                        { text: "Antecedentes de tratamientos actuales físicos o psicológicos y datos de contacto del usuario", correct: true },
+                        { text: "Motivo de consulta precisando zona de dolor, relaciones anatómicas e intensidad en escala", correct: true },
+                        { text: "Promesa escrita de curación milagrosa garantizada desde la primera sesión de masaje", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona datos filiatorios/edad, tratamientos previos y motivo con zona e intensidad.",
+                    explanation: "Registrar edad, tratamientos vigentes y motivo de consulta estructura una ficha clínica confiable."
+                },
+                {
+                    type: 'text',
+                    badge: "Aplicación de escala",
+                    title: "Registro práctico de intensidad dolorosa en seguimiento",
+                    instruction: "Instruye cómo utilizar la escala del 0 al 10 antes y después del proceso terapéutico en un paciente comunicativo.",
+                    tutor: "Detalla cómo tomar la puntuación inicial del propio usuario para comparar la evolución en sesiones posteriores.",
+                    explanation: "Registrar el relato inicial en la escala mide el progreso con fiabilidad y validez clínica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["relato", "progre", "valide", "regist", "inicia", "escala", "mide", "fiabil", "clinic", "instru"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Examen físico ordenado",
+                    title: "Secuencia práctica de observación y palpación tisular",
+                    instruction: "Completar la frase<br><br>El examen físico inicia con la ___________ desde el primer contacto para detectar posiciones antálgicas y ________ cutáneas, continuando con la _________ manual para hallar contracturas y temperatura.",
+                    blanks: ["observación", "lesiones", "palpación"],
+                    tutor: "Recuerda el orden desde la inspección visual inicial hasta la exploración táctil de los tejidos.",
+                    explanation: "Encadenar observación de lesiones con palpación profunda ordena la evaluación física del usuario."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Estimación de quemaduras",
+                    title: "Uso práctico de la regla de la palma de la mano",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La superficie palmar de la mano del paciente con sus dedos equivale aproximadamente al 1% corporal", color: "green" },
+                        { text: "La palma utilizada como referencia debe ser siempre la del terapeuta gigante y nunca la del lesionado", color: "red" },
+                        { text: "Las quemaduras superficiales de primer grado se excluyen del cálculo clínico de superficie quemada", color: "green" },
+                        { text: "La regla de la palma equivale exactamente al 50% de toda la superficie corporal total humana", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa el porcentaje de la palma propia con dedos y la exclusión del primer grado.",
+                    explanation: "Usar la palma propia con dedos como 1% y excluir el primer grado permite estimar quemaduras."
+                },
+                {
+                    type: 'text',
+                    badge: "Control dermatológico",
+                    title: "Inspección visual sistemática de lunares con regla ABCDE",
+                    instruction: "Prescribe los cinco parámetros que el masoterapeuta debe inspeccionar visualmente al observar un lunar atípico.",
+                    tutor: "Abarca las iniciales A, B, C, D y E para detectar cambios de forma, tono, diámetro y temporalidad.",
+                    explanation: "Evaluar asimetría, bordes, color, diámetro y evolución identifica signos de alerta en lunares.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["asimet", "bordes", "evoluc", "evalua", "color", "diamet", "identi", "signos", "alerta", "lunare"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Clasificación en ficha",
+                    title: "Pasos para categorizar el dolor del paciente en historia clínica",
+                    instruction: "Compila las tres dimensiones clasificatorias que permiten catalogar con precisión el dolor referido en consulta.",
+                    items: [
+                        { text: "Duración diferenciando cuadros agudos esperables de procesos crónicos mayores a seis meses", correct: true },
+                        { text: "Localización distinguiendo origen cutáneo, somático profundo o visceral interno", correct: true },
+                        { text: "Etiología precisando si el dolor es irradiado, referido, incoercible, neuropático o fantasma", correct: true },
+                        { text: "Predicción astrológica sin considerar localización anatómica ni tiempo de evolución", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las tres filas de la tabla clasificatoria: duración, localización y etiología.",
+                    explanation: "Clasificar por duración, localización y etiología precisa el diagnóstico diferencial del dolor."
+                },
+                {
+                    type: 'text',
+                    badge: "Protección cutánea en camilla",
+                    title: "Delimitación de zonas restringidas por lesiones o alergias",
+                    instruction: "Guía cómo proceder cuando el usuario presenta ampollas, dermatitis en pliegues o rosácea facial durante la sesión.",
+                    tutor: "Ordena rodear y evitar las zonas con flictenas o brotes inflamatorios respetando su curación natural.",
+                    explanation: "Evitar el contacto sobre ampollas en desecación o áreas con eritema preserva la barrera cutánea.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["contac", "deseca", "eritem", "evitar", "ampoll", "areas", "preser", "barrer", "cutane", "guia"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Atención en cicatrices",
+                    title: "Valoración práctica según etapa y características cicatrizales",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Durante los primeros días la cicatriz cursa fase inflamatoria con llegada de plaquetas y vascularización", color: "green" },
+                        { text: "Todas las cicatrices quirúrgicas desaparecen al cien por ciento en veinticuatro horas sin dejar rastro", color: "red" },
+                        { text: "La apariencia cicatrizal depende de profundidad, localización, tiempo de curación, edad y herencia", color: "green" },
+                        { text: "La fase proliferativa se caracteriza por ausencia total de fibrina y colágeno en la herida", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera las tres fases cicatrizales y los cinco factores que condicionan su aspecto final.",
+                    explanation: "Valorar la fase inflamatoria, el acúmulo de colágeno y factores como edad orienta el trato en cicatrices."
+                },
+                {
+                    type: 'text',
+                    badge: "Rastreo de dolor complejo",
+                    title: "Identificación de dolor irradiado versus dolor referido",
+                    instruction: "Desglosa los pasos para comprobar si un dolor en miembro superior o inferior proviene de tejidos vecinos o distantes.",
+                    tutor: "Enseña a comparar la extensión desde espalda baja hacia piernas frente al dolor cervical proyectado a distancia.",
+                    explanation: "Distinguir extensión a tejidos vecinos de zona alejada mediante exploración evita tratar el sitio equivocado.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["vecino", "alejad", "explor", "distin", "extens", "tejido", "zona", "median", "evita", "tratar"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cierre de evaluación",
+                    title: "Verificación final del plan de tratamiento inicial",
+                    instruction: "Reúne las tres acciones finales que cierran la evaluación aplicada antes de ejecutar o derivar el plan terapéutico.",
+                    items: [
+                        { text: "Explicar al paciente con claridad cómo será el proceso de tratamiento sin prometer curas milagrosas", correct: true },
+                        { text: "Integrar las relaciones anatómicas halladas entre zona dolorosa, postura antálgica y estructuras vecinas", correct: true },
+                        { text: "Documentar la intensidad inicial en escala para controlar la eficacia en próximas sesiones", correct: true },
+                        { text: "Omitir la derivación médica urgente ante pérdida de conocimiento o sospecha de melanoma", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la comunicación honesta del proceso, la síntesis anatómica y el registro basal en escala.",
+                    explanation: "Comunicar el proceso sin exagerar, integrar relaciones anatómicas y registrar la escala cierra la evaluación."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Masoterapia aplicada',
-            title: 'Concepto general',
-            instruction: 'Explica qué se entiende por masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('masoterapia') || v.includes('aplicada')) c++;
-                if (v.includes('masaje') || v.includes('paciente') || v.includes('herramienta')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en aplicación práctica del masaje.',
-            explanation: 'La masoterapia aplicada es la utilización del masaje como herramienta terapéutica, basada en una evaluación previa del paciente, con el objetivo de aliviar el dolor y mejorar la función corporal.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación inicial',
-            title: 'Importancia',
-            instruction: 'Explica por qué la evaluación es el primer paso en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('evaluaci')) c++;
-                if (v.includes('permite') || v.includes('fundamental')) c++;
-                if (v.includes('recopilar') || v.includes('paciente') || v.includes('tratamiento')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en conocer al paciente.',
-            explanation: 'La evaluación es fundamental porque permite recopilar información relevante del paciente, identificar el motivo de consulta y planificar un tratamiento adecuado y seguro.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Herramientas de evaluación',
-            title: 'Datos del paciente',
-            instruction: 'Marcá los datos que se recopilan durante la evaluación.',
-            items: [
-                { text: 'Edad', correct: true },
-                { text: 'Motivo de consulta', correct: true },
-                { text: 'Actividad física', correct: true },
-                { text: 'Color favorito', correct: false }
-            ],
-            tutor: 'Pensá en información clínica',
-            explanation: 'Estos datos ayudan a adaptar el tratamiento a las características del paciente.'
-        },
-        {
-            type: 'text',
-            badge: 'Dolor',
-            title: 'Evaluación',
-            instruction: 'Explica por qué es importante evaluar la intensidad del dolor.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('Evaluar') || v.includes('intensidad')) c++;
-                if (v.includes('dolor') || v.includes('estado') || v.includes('eficacia') || v.includes('tratamiento')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en la evolución del tratamiento.',
-            explanation: 'Evaluar la intensidad del dolor permite conocer el estado inicial del paciente y medir la evolución y eficacia del tratamiento a lo largo del tiempo.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Escalas del dolor',
-    title: 'Completar conceptos',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. Las escalas del dolor permiten __________ la intensidad del dolor.<br>' +
-        '2. Una correcta evaluación favorece un buen __________ terapéutico.<br>',
-    blanks: ['medir', 'tratamiento'],
-    tutor: 'Pensá en control y eficacia.',
-    explanation: 'Las escalas del dolor son herramientas clave en la toma de decisiones terapéuticas.'
-},
-        {
-            type: 'text',
-            badge: 'Observación',
-            title: 'Rol en la evaluación',
-            instruction: 'Explicá qué se puede identificar mediante la observación del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Mediante') || v.includes('observac')) &&
-                    (v.includes('identificar') || v.includes('posturas') || v.includes('gestos') || v.includes('enrojecimientos'))
-                );
-            },
-            tutor: 'Pensá en señales visibles.',
-            explanation: 'Mediante la observación se pueden identificar posturas antálgicas, gestos de dolor, enrojecimientos y otros signos que aportan información sobre el estado del paciente.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Palpación',
-            title: 'Identificación de tejidos',
-            instruction: 'Seleccioná lo que puede detectarse mediante la palpación.',
-            items: [
-                { text: 'Contracturas musculares', correct: true },
-                { text: 'Estado emocional', correct: false },
-                { text: 'Inflamaciones', correct: true },
-                { text: 'Variación de temperatura', correct: true }
-            ],
-            tutor: 'Pensá en lo que perciben las manos.',
-            explanation: 'La palpación permite evaluar el estado de los tejidos de forma directa.'
-        },
-        {
-            type: 'text',
-            badge: 'Sistema osteomioarticular',
-            title: 'Funciones',
-            instruction: 'Explica cuáles son las funciones principales del sistema osteomioarticular..',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('sistema') || v.includes('osteomioarticular') || v.includes('cuerpo')) c++;
-                if (v.includes('protege') || v.includes('internos') || v.includes('movimiento') || v.includes('corporal')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en estructura corporal.',
-            explanation: 'El sistema osteomioarticular sostiene al cuerpo, le da forma, protege órganos internos y permite el movimiento corporal.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Conceptos básicos',
-            title: 'Masoterapia aplicada',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El dolor no necesita ser medido', color: 'red' },
-                { text: 'La evaluación es clave antes de aplicar un masaje', color: 'green' },
-                { text: 'La palpación evalúa el estado de los tejidos', color: 'green' }
-            ],
-            tutor: 'Evaluar correctamente mejora la intervención.',
-            explanation: 'La masoterapia aplicada se basa en una evaluación completa del paciente.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis inicial',
-            title: 'Práctica de la masoterapia',
-            instruction: 'Integra los conceptos principales de evaluación, dolor y palpación en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('masoterapia') || v.includes('aplicada')) &&
-                    (v.includes('integra') || v.includes('paciente') || v.includes('tejidos'))
-                );
-            },
-            tutor: 'Pensá en abordaje integral.',
-            explanation: 'La masoterapia aplicada integra la evaluación del paciente, la medición del dolor y la palpación de los tejidos para diseñar un tratamiento eficaz, seguro y adaptado a cada persona.'
-        }
-    ],
-
-    // ===================== ANÁLISIS =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Masoterapia aplicada',
-            title: 'Análisis terapéutico',
-            instruction: 'Analizá por qué la masoterapia aplicada requiere una evaluación previa antes de iniciar el tratamiento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('evaluac') || v.includes('previa')) &&
-                    (v.includes('necesaria') || v.includes('permite') || v.includes('reconocer') || v.includes('zonas') || v.includes('necesidades'))
-                );
-            },
-            tutor: 'Pensá en conocer el estado del paciente.',
-            explanation: 'La evaluación previa es necesaria porque permite identificar el estado general del paciente, reconocer zonas sensibles o dolorosas y definir un tratamiento seguro y eficaz acorde a sus necesidades.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación clínica',
-            title: 'Rol del dolor',
-            instruction: 'Analizá por qué el dolor es un indicador clave en la planificación del tratamiento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('dolor') || v.includes('indicador') || v.includes('clave')) &&
-                    v.includes('orienta') &&
-                    (v.includes('evaluar') || v.includes('tratamiento') || v.includes('tiempo'))
-                );
-            },
-            tutor: 'Pensá en guía terapéutica.',
-            explanation: 'El dolor es un indicador clave porque orienta al profesional sobre la zona afectada, la intensidad del problema y permite evaluar la evolución del tratamiento a lo largo del tiempo.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Consecuencias',
-            title: 'Falta de evaluación',
-            instruction: 'Marca las posibles consecuencias de no realizar una evaluación adecuada.',
-            items: [
-                { text: 'Aplicación incorrecta de maniobras', correct: true },
-                { text: 'Riesgo de molestias o lesiones', correct: true },
-                { text: 'Resultados poco efectivos', correct: true },
-                { text: 'Mejor adaptación del tratamiento', correct: false }
-            ],
-            tutor: 'Pensá en el impacto negativo.',
-            explanation: 'La falta de evaluación compromete la seguridad y la eficacia del tratamiento'
-        },
-        {
-            type: 'text',
-            badge: 'Observación',
-            title: 'Análisis funcional',
-            instruction: 'Analizá la importancia de la observación del paciente antes y durante la sesión.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('observación') || v.includes('permite')) &&
-                    (v.includes('detectar') || v.includes('posturas')) &&
-                    (v.includes('inadecuadas') || v.includes('gestos') || v.includes('tiempo'))
-                );
-            },
-            tutor: 'Pensá en información visible.',
-            explanation: 'La observación permite detectar posturas inadecuadas, gestos de dolor o cambios visibles que aportan información relevante para ajustar el tratamiento en tiempo real.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Análisis conceptual',
-    title: 'Completar ideas',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La evaluación del dolor permite __________ el tratamiento.<br>' +
-        '2. La observación ayuda a identificar __________ visibles del paciente.<br>',
-    blanks: ['ajustar', 'señales'],
-    tutor: 'Pensá en adaptación terapéutica.',
-    explanation: 'El análisis del dolor y la observación favorecen una intervención más precisa.'
-},
-        {
-            type: 'text',
-            badge: 'Palpación',
-            title: 'Análisis técnico',
-            instruction: 'Analizá por qué la palpación es una herramienta fundamental en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('palpaci') || v.includes('fundamental')) &&
-                    (v.includes('permite') || v.includes('evaluar') || v.includes('detectar') || v.includes('contracturas') || v.includes('visibles'))
-                );
-            },
-            tutor: 'Pensá en percepción manual.',
-            explanation: 'La palpación es fundamental porque permite evaluar el estado de los tejidos, detectar contracturas, zonas de tensión o cambios de temperatura que no siempre son visibles.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Evaluación integral',
-            title: 'Componentes',
-            instruction: 'Seleccioná los componentes que integran una evaluación completa en masoterapia aplicada.',
-            items: [
-                { text: 'Observación', correct: true },
-                { text: 'Palpación', correct: true },
-                { text: 'Aplicación directa sin análisis', correct: false },
-                { text: 'Escalas de dolor', correct: true }
-            ],
-            tutor: 'Pensá en el proceso previo al masaje.',
-            explanation: 'La evaluación integral combina distintas herramientas para conocer al paciente.'
-        },
-        {
-            type: 'text',
-            badge: 'Sistema osteomioarticular',
-            title: 'Análisis funcional',
-            instruction: 'Analizá por qué es importante conocer el sistema osteomioarticular en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Conocer') || v.includes('sistema') || v.includes('osteomioarticular')) &&
-                    (v.includes('importante') || v.includes('comprender') || v.includes('movimiento') || v.includes('corporal'))
-                );
-            },
-            tutor: 'Pensá en la base corporal.',
-            explanation: 'Conocer el sistema osteomioarticular es importante para comprender el movimiento, identificar limitaciones y aplicar el masaje de forma segura y adecuada a la estructura corporal.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Juicio crítico',
-            title: 'Masoterapia aplicada',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación orienta el tratamiento', color: 'green' },
-                { text: 'El dolor guía la planificación terapéutica', color: 'green' },
-                { text: 'La palpación no aporta información relevante', color: 'red' }
-            ],
-            tutor: 'Evaluar bien es tratar mejor.',
-            explanation: 'El análisis crítico refuerza la importancia de la evaluación en la masoterapia aplicada.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis crítica',
-            title: 'Práctica responsable',
-            instruction: 'Fundamenta por qué el análisis crítico es clave en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anali') || v.includes('permite')) &&
-                    (v.includes('clave') || v.includes('decisiones') || v.includes('profesional'))
-                );
-            },
-            tutor: 'Pensá en práctica profesional.',
-            explanation: 'El análisis crítico es clave porque permite tomar decisiones informadas, adaptar el tratamiento a cada paciente y garantizar una práctica segura, eficaz y profesional.'
-        }
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Escenario clínico',
-            title: 'Consulta inicial',
-            instruction: 'Describí la situación y explica por qué es necesario realizar una evaluación antes de iniciar el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('evaluaci') ||
-                    (
-                        (v.includes('previa') || v.includes('necesaria') || v.includes('identificar')) &&
-                        (v.includes('consulta') || v.includes('nivel') || v.includes('posibles')) &&
-                        (v.includes('limitaciones') || v.includes('permitiendo') || v.includes('planificar') || v.includes('adecuado'))
-                    )
-                );
-            },
-            tutor: 'Pensá en conocer el estado del paciente.',
-            explanation: 'La evaluación previa es necesaria para identificar el motivo de consulta, el nivel de dolor y posibles limitaciones, permitiendo planificar un tratamiento seguro y adecuado.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Análisis del escenario',
-            title: 'Evaluación previa',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación orienta el tratamiento', color: 'green' },
-                { text: 'El masaje puede iniciarse sin evaluar', color: 'red' },
-                { text: 'El dolor aporta información relevante', color: 'green' }
-            ],
-            tutor: 'Evaluar primero cuida al paciente.',
-            explanation: 'El escenario destaca la importancia de evaluar antes de intervenir.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario práctico',
-            title: 'Observación del paciente',
-            instruction: 'Analizá la situación y explicá qué información puede obtenerse observando la postura del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('observaci') || v.includes('postura')) &&
-                    (v.includes('permite') || v.includes('compensaciones') || v.includes('tensiones'))
-                );
-            },
-            tutor: 'Pensá en señales visibles.',
-            explanation: 'La observación de la postura permite identificar compensaciones, tensiones y posibles zonas de dolor que orientan la intervención terapéutica.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Lectura del caso',
-            title: 'Datos observables',
-            instruction: 'Marcá los datos que pueden identificarse mediante la observación.',
-            items: [
-                { text: 'Posturas antálgicas', correct: true },
-                { text: 'Preferencias personales', correct: false },
-                { text: 'Gestos de dolor', correct: true },
-                { text: 'Asimetrías corporales', correct: true }
-            ],
-            tutor: 'Pensá en lo visible.',
-            explanation: 'La observación aporta información clave para ajustar el tratamiento.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario táctil',
-            title: 'Palpación',
-            instruction: 'Explica por qué la palpación es necesaria en este escenario.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('palpac') || v.includes('necesaria') || v.includes('detectar')) &&
-                    (v.includes('contracturas') || v.includes('sensibilidad') || v.includes('tejidos'))
-                );
-            },
-            tutor: 'Pensá en información manual.',
-            explanation: 'La palpación es necesaria porque permite detectar contracturas, cambios de temperatura y sensibilidad en los tejidos, información que no siempre se observa a simple vista.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación del caso',
-            title: 'Palpación',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La palpación aporta información sobre los tejidos', color: 'green' },
-                { text: 'La palpación no influye en el tratamiento', color: 'red' },
-                { text: 'La palpación ayuda a localizar zonas de tensión', color: 'green' }
-            ],
-            tutor: 'Las manos también evalúan.',
-            explanation: 'El escenario refuerza el valor de la palpación en la evaluación.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario de seguimiento',
-            title: 'Evolución del dolor',
-            instruction: 'Analizá cómo la medición del dolor ayuda a evaluar la evolución del tratamiento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('medición') || v.includes('dolor')) &&
-                    (v.includes('comparar') || v.includes('inicial') || v.includes('realizando') || v.includes('necesario'))
-                );
-            },
-            tutor: 'Pensá en el antes y el después.',
-            explanation: 'La medición del dolor permite comparar el estado inicial con el progreso del tratamiento, evaluando su eficacia y realizando ajustes cuando es necesario.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Herramientas de control',
-            title: 'Seguimiento terapéutico',
-            instruction: 'Seleccioná herramientas utilizadas para el seguimiento del tratamiento.',
-            items: [
-                { text: 'Escalas de dolor', correct: true },
-                { text: 'Suposiciones sin registro', correct: false },
-                { text: 'Observación continua', correct: true },
-                { text: 'Palpación', correct: true }
-            ],
-            tutor: 'Pensá en control y registro.',
-            explanation: 'El seguimiento permite ajustar el tratamiento de forma responsable.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario integral',
-            title: 'Decisión terapéutica',
-            instruction: 'Explica cómo integrar evaluación, observación y palpación para tomar decisiones terapéuticas.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Integrar') || v.includes('evaluac')) &&
-                    (v.includes('observa') || v.includes('palpaci') || v.includes('comprender')) &&
-                    (v.includes('paciente') || v.includes('ajustadas') || v.includes('necesidades'))
-                );
-            },
-            tutor: 'Pensá en la visión completa del paciente..',
-            explanation: 'Integrar evaluación, observación y palpación permite comprender el estado del paciente de forma global y tomar decisiones terapéuticas ajustadas a sus necesidades reales.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Cierre del bloque',
-            title: 'Escenarios de masoterapia',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación es parte del tratamiento', color: 'green' },
-                { text: 'La palpación guía la intervención', color: 'green' },
-                { text: 'La observación no aporta información', color: 'red' }
-            ],
-            tutor: 'Una buena evaluación guía todo el proceso.',
-            explanation: 'Los escenarios muestran cómo la evaluación integral mejora la práctica de la masoterapia aplicada..'
-        }
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Preparación terapéutica',
-            title: 'Evaluación inicial',
-            instruction: 'Marca las acciones necesarias antes de iniciar una sesión de masoterapia aplicada.',
-            items: [
-                { text: 'Aplicar maniobras sin análisis previo', correct: false },
-                { text: 'Realizar evaluación del paciente', correct: true },
-                { text: 'Identificar motivo de consulta', correct: true },
-                { text: 'Observar postura y gestos', correct: true }
-            ],
-            tutor: 'Pensá en seguridad y planificación.',
-            explanation: 'La preparación adecuada permite un abordaje seguro y eficaz.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica clínica',
-            title: 'Uso de escalas',
-            instruction: 'Explica cómo se utilizan las escalas de dolor en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('escalas') || v.includes('dolor') || v.includes('medir') || v.includes('intensidad')) &&
-                    (v.includes('tratamiento') || v.includes('permitiendo') || v.includes('evaluar') || v.includes('intervenc'))
-                );
-            },
-            tutor: 'Pensá en medición y evolución.',
-            explanation: 'Las escalas de dolor se utilizan para medir la intensidad del dolor antes y después del tratamiento, permitiendo evaluar la evolución y ajustar la intervención terapéutica.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Aplicación práctica',
-    title: 'Completar conceptos',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La observación permite detectar __________ corporales.<br>' +
-        '2. La palpación ayuda a identificar __________ musculares.<br>',
-    blanks: ['compensaciones', 'contracturas'],
-    tutor: 'Pensá en señales visibles y táctiles.',
-    explanation: 'La observación y la palpación complementan la evaluación del paciente.'
-},
-        {
-            type: 'traffic',
-            badge: 'Evaluación práctica',
-            title: 'Herramientas terapéuticas',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación orienta el tratamiento', color: 'green' },
-                { text: 'La palpación no aporta información', color: 'red' },
-                { text: 'La observación ayuda a ajustar la técnica', color: 'green' }
-            ],
-            tutor: 'Evaluar bien mejora la práctica.',
-            explanation: 'Las herramientas evaluativas guían una intervención adecuada.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica manual',
-            title: 'Palpación terapéutica',
-            instruction: 'Explica por qué la palpación debe realizarse de forma progresiva y consciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('palpac') || v.includes('progresiva')) &&
-                    (v.includes('consciente') || v.includes('respetar') || v.includes('sensibilidad') || v.includes('innecesarias'))
-                );
-            },
-            tutor: 'Pensá en percepción manual.',
-            explanation: 'La palpación debe ser progresiva y consciente para respetar la sensibilidad del paciente, obtener información precisa del tejido y evitar generar molestias innecesarias.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Análisis del paciente',
-            title: 'Componentes de la evaluación',
-            instruction: 'Seleccioná los componentes que integran una evaluación completa en masoterapia aplicada.',
-            items: [
-                { text: 'Observación', correct: true },
-                { text: 'Aplicación directa sin evaluación', correct: false },
-                { text: 'Palpación', correct: true },
-                { text: 'Escalas de dolor', correct: true }
-            ],
-            tutor: 'Pensá en evaluación integral.',
-            explanation: 'Una evaluación completa combina diferentes herramientas de análisis.'
-        },
-        {
-            type: 'text',
-            badge: 'Aplicación terapéutica',
-            title: 'Ajustes durante la sesión',
-            instruction: 'Analizá por qué es importante ajustar la técnica durante la sesión según la respuesta del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('importante') || v.includes('ajustar') || v.includes('garantizar')) &&
-                    (v.includes('molestias') || v.includes('adaptarse') || v.includes('resultados') || v.includes('optimizar'))
-                );
-            },
-            tutor: 'Pensá en escucha corporal.',
-            explanation: 'Es importante ajustar la técnica para adaptarse a la respuesta del paciente, garantizar su comodidad, evitar molestias y optimizar los resultados terapéuticos.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Práctica consciente',
-            title: 'Intervención terapéutica',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La respuesta del paciente guía la intervención', color: 'green' },
-                { text: 'La escucha corporal mejora la eficacia', color: 'green' },
-                { text: 'La técnica no debe modificarse durante la sesión', color: 'red' }
-            ],
-            tutor: 'El cuerpo del paciente orienta la técnica.',
-            explanation: 'La práctica consciente implica adaptación constante.'
-        },
-        {
-            type: 'text',
-            badge: 'Integración práctica',
-            title: 'Sesión terapéutica',
-            instruction: 'Explica cómo integrar evaluación, observación y palpación en una sesión de masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('integrar') || v.includes('herramientas') || v.includes('permite')) &&
-                    (v.includes('estado') || v.includes('paciente') || v.includes('tratamiento')) &&
-                    (v.includes('personalizada'))
-                );
-            },
-            tutor: 'Pensá en el proceso completo.',
-            explanation: 'Integrar estas herramientas permite comprender el estado del paciente, planificar el tratamiento y aplicar el masaje de forma segura, eficaz y personalizada.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Cierre práctico',
-            title: 'Aprendizajes clave',
-            instruction: 'Marcá los aprendizajes fundamentales de la masoterapia aplicada.',
-            items: [
-                { text: 'El dolor no requiere seguimiento', correct: false },
-                { text: 'La evaluación es indispensable', correct: true },
-                { text: 'La palpación guía la técnica', correct: true },
-                { text: 'La observación aporta información', correct: true }
-            ],
-            tutor: 'Pensá en práctica responsable.',
-            explanation: 'La práctica consolida un abordaje terapéutico consciente y seguro.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
@@ -1227,10 +1187,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
